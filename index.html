@@ -781,8 +781,7 @@
     });
 
     document.getElementById("openSessionBtn").addEventListener("click", () => {
-      customWordsInput.value = state.customSession.items.join("
-");
+      customWordsInput.value = state.customSession.items.join("\n");
       mixModeSelect.value = state.customSession.mixMode || "custom_only";
       sessionModal.classList.add("open");
       sessionModal.setAttribute("aria-hidden", "false");
@@ -796,8 +795,7 @@
     document.getElementById("startSessionBtn").addEventListener("click", () => {
       const raw = customWordsInput.value;
       const parsed = raw
-        .split(/[
-,]+/)
+        .split(/[\n,]+/)
         .map(s => s.trim())
         .filter(Boolean);
       const unique = Array.from(new Set(parsed));
